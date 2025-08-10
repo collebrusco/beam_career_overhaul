@@ -249,29 +249,29 @@ local function onPursuitAction(vehId, action, data)
         if vehId ~= be:getPlayerVehicleID(0) then
           return
         end
-        if playerIsCop == false then
-          local reward = math.floor(110 * (data.score or 10)) / 100
-          career_modules_payment.reward({
-            money = {
-              amount = reward
-            },
-            beamXP = {
-              amount = math.floor(reward / 20)
-            },
-            criminal = {
-              amount = math.floor(reward / 20)
-            },
-            adventurer = {
-              amount = math.floor(reward / 20)
-            }
-          }, {
-            label = "You sold your dashcam footage for $" .. reward,
-            tags = {"gameplay", "reward", "criminal"}
-          }, true)
-          career_saveSystem.saveCurrent()
-          ui_message("You sold your dashcam footage for $" .. reward, 5, "Criminal", "info")
-          career_modules_inventory.addEvade(inventoryId)
-        end
+        local reward = 110 * (data.score or 10)
+        reward = reward * 1.5 + (reward * reward * 0.0075)
+        reward = math.floor(reward) / 100
+        career_modules_payment.reward({
+          money = {
+            amount = reward
+          },
+          beamXP = {
+            amount = math.floor(reward / 20)
+          },
+          criminal = {
+            amount = math.floor(reward / 20)
+          },
+          adventurer = {
+            amount = math.floor(reward / 20)
+          }
+        }, {
+          label = "You sold your dashcam footage for $" .. reward,
+          tags = {"gameplay", "reward", "criminal"}
+        }, true)
+        career_saveSystem.saveCurrent()
+        ui_message("You sold your dashcam footage for $" .. reward, 5, "Criminal", "info")
+        career_modules_inventory.addEvade(inventoryId)
       end
       -- core_recoveryPrompt.setDefaultsForCareer()
       log("I", "career", "Pursuit ended, now activating recovery prompt buttons")
