@@ -250,8 +250,9 @@ local function onPursuitAction(vehId, action, data)
           return
         end
         local reward = 110 * (data.score or 10)
-        reward = reward * 1.5 + (reward * reward * 0.0075)
-        reward = math.floor(reward) / 100
+        local bonus = math.max(1, reward - 70000)
+        reward = (2 * reward) + (bonus * bonus * (1/100000))
+        reward = (math.floor(reward)) / 100
         career_modules_payment.reward({
           money = {
             amount = reward
