@@ -28,11 +28,23 @@ local exitCountdownStart = 5
 local lastCountdownTime = 0
 
 local STATIONARY_TIMEOUT = 10
+local stationaryTimeout = STATIONARY_TIMEOUT -- Race-specific timeout (defaults to constant)
 local lastMovementTime = nil
 local lastCountdownUpdate = nil
-local remainingTime = STATIONARY_TIMEOUT
+local remainingTime = stationaryTimeout
 
 local activeRace = nil
+
+local function freeroamRaceHudCriticalWarning(text)
+    if not guihooks or not guihooks.trigger then
+        return
+    end
+    if text and text ~= "" then
+        guihooks.trigger("FreeroamRaceHudCriticalWarning", { text = text })
+    else
+        guihooks.trigger("FreeroamRaceHudCriticalWarning", {})
+    end
+end
 
 local function calculateDistance(node1, node2)
     if not node1 or not node2 then
@@ -607,30 +619,32 @@ local function checkPlayerOnRoad()
         if not lastMovementTime then
             lastMovementTime = currentTime
             lastCountdownUpdate = currentTime
-            remainingTime = STATIONARY_TIMEOUT
+            remainingTime = stationaryTimeout
         else
             local timeStopped = currentTime - lastMovementTime
             
             -- Update countdown every second
             if currentTime - lastCountdownUpdate >= 1 then
-                remainingTime = STATIONARY_TIMEOUT - timeStopped
+                remainingTime = stationaryTimeout - timeStopped
                 lastCountdownUpdate = currentTime
                 
                 if remainingTime > 0 then
-                    ui_message("Warning: Move your vehicle! Race ends in " .. remainingTime .. " seconds!", 2, "info")
+                    freeroamRaceHudCriticalWarning("Warning: Move your vehicle! Race ends in " .. remainingTime .. " seconds!")
                 end
             end
             
             -- End race when time runs out
-            if timeStopped >= STATIONARY_TIMEOUT then
+            if timeStopped >= stationaryTimeout then
                 return false
             end
         end
     else
-        -- Reset timers when vehicle is moving
+        if lastMovementTime ~= nil then
+            freeroamRaceHudCriticalWarning()
+        end
         lastMovementTime = nil
         lastCountdownUpdate = nil
-        remainingTime = STATIONARY_TIMEOUT
+        remainingTime = stationaryTimeout
     end
 
     -- Check both main and alt routes
@@ -688,15 +702,15 @@ local function checkPlayerOnRoad()
     if distanceFromPath > (MAX_DISTANCE_FROM_PATH + 25) then
         if exitCountdown == 0 then
             exitCountdown = exitCountdownStart
-            ui_message("Warning: You are exiting the event! " .. exitCountdown .. " seconds to return!", 3, "info")
+            freeroamRaceHudCriticalWarning("Warning: You are exiting the event! " .. exitCountdown .. " seconds to return!")
             lastCountdownTime = currentTime
         elseif currentTime - lastCountdownTime >= 1 then
             exitCountdown = exitCountdown - 1
             lastCountdownTime = currentTime
             if exitCountdown > 0 then
-                ui_message("Exiting event in " .. exitCountdown .. " seconds!", 2, "info")
+                freeroamRaceHudCriticalWarning("Exiting event in " .. exitCountdown .. " seconds!")
             else
-                ui_message("Event exited!", 3, "info")
+                freeroamRaceHudCriticalWarning("Event exited!")
                 return false
             end
         end
@@ -709,6 +723,7 @@ local function checkPlayerOnRoad()
     else
         if exitCountdown > 0 then
             exitCountdown = 0
+            freeroamRaceHudCriticalWarning()
             ui_message("Back on track!", 2, "info")
         end
     end
@@ -731,6 +746,11 @@ local function isLoop()
     local isLoop = math.abs(firstNode.x - lastNode.x) < threshold and math.abs(firstNode.y - lastNode.y) < threshold and
                        math.abs(firstNode.z - lastNode.z) < threshold
     return isLoop
+end
+
+local function setStationaryTimeout(timeout)
+    stationaryTimeout = timeout or STATIONARY_TIMEOUT
+    remainingTime = stationaryTimeout -- Reset remaining time when timeout changes
 end
 
 local function flipCheckpoints(originalCheckpoints)
@@ -786,6 +806,21 @@ local function getRoadNodesFromRace(race)
     end
 end
 
+-- Build checkpoint list for a single road (e.g. AI pathRoad). Used when alt route has a separate AI road in config; no race/alt state changed.
+local function getCheckpointsFromRoad(roadName, minDistance)
+    if not roadName or type(roadName) ~= "string" or roadName == "" then return nil end
+    local saved = MIN_CHECKPOINT_DISTANCE
+    MIN_CHECKPOINT_DISTANCE = (type(minDistance) == "number" and minDistance > 0) and minDistance or 90
+    local nodes = getRoadNodes(roadName)
+    if not nodes or #nodes == 0 then
+        MIN_CHECKPOINT_DISTANCE = saved
+        return nil
+    end
+    local mainCp = processRoadNodes(nodes, {})
+    MIN_CHECKPOINT_DISTANCE = saved
+    return mainCp
+end
+
 local function getCheckpoints(race)
     MIN_CHECKPOINT_DISTANCE = race.minCheckpointDistance or 90
     if race.checkpointRoad then
@@ -836,6 +871,7 @@ local function reset()
     checkpoints = nil
     altCheckpoints = nil
     activeRace = nil
+    freeroamRaceHudCriticalWarning()
 end
 
 local function onExtensionLoaded()
@@ -843,10 +879,12 @@ local function onExtensionLoaded()
 end
 
 M.getCheckpoints = getCheckpoints
+M.getCheckpointsFromRoad = getCheckpointsFromRoad
 M.getRoadNodesFromRace = getRoadNodesFromRace
 M.isLoop = isLoop
 M.reset = reset
 M.checkPlayerOnRoad = checkPlayerOnRoad
+M.setStationaryTimeout = setStationaryTimeout
 M.onExtensionLoaded = onExtensionLoaded
 
 return M

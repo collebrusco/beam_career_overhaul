@@ -40,7 +40,7 @@ function M.deleteVehicleDelayed(vehId)
     core_jobsystem.create(function(job)
         job.sleep(0.5)
         local object = be:getObjectByID(vehId)
-        object:delete()
+        if object then object:delete() end
     end)
 end
 
@@ -48,32 +48,31 @@ function M.saveDamageState(inventoryId, saveFile, removeVehicle)
     if not saveFile then
         saveFile = GetVehicleSaveFile(inventoryId)
     end
-    print("Checking damage state for vehicle " .. inventoryId .. " to " .. saveFile)
     local vehicle = career_modules_inventory.getVehicles()[inventoryId]
     local spawnedVehicles = career_modules_inventory.getMapInventoryIdToVehId()
     if vehicle and spawnedVehicles[inventoryId] then
         local numberOfBrokenParts = career_modules_valueCalculator.getNumberOfBrokenParts(career_modules_inventory.getVehicles()[inventoryId].partConditions)
-        if numberOfBrokenParts > 0 and numberOfBrokenParts < career_modules_valueCalculator.getBrokenPartsThreshold() then
-            print("Saving damage state for vehicle " .. inventoryId .. " to " .. saveFile)
+        if numberOfBrokenParts > 0 then
             local vehId = career_modules_inventory.getVehicleIdFromInventoryId(inventoryId)
             local object = be:getObjectByID(vehId)
+            if not object then return end
+            local dir, _, _ = path.split(saveFile)
+            if dir and not FS:directoryExists(dir) then
+                FS:directoryCreate(dir)
+            end
             if removeVehicle then
-                --object:queueLuaCommand("beamstate.save(\"" .. saveFile .. "\"); obj:queueGameEngineLua('career_modules_damageManager.deleteVehicleDelayed(" .. vehId .. ")');")
-                object:queueLuaCommand("individualRepair.saveDamageData(\"" .. saveFile .. "\"); obj:queueGameEngineLua('career_modules_damageManager.deleteVehicleDelayed(" .. vehId .. ")');")
+                object:queueLuaCommand("extensions.load('individualRepair'); individualRepair.saveDamageData(\"" .. saveFile .. "\"); obj:queueGameEngineLua('career_modules_damageManager.deleteVehicleDelayed(" .. vehId .. ")');")
             else
-                object:queueLuaCommand("individualRepair.saveDamageData(\"" .. saveFile .. "\");")
-                --object:queueLuaCommand("beamstate.save(\"" .. saveFile .. "\");")
+                object:queueLuaCommand("extensions.load('individualRepair'); individualRepair.saveDamageData(\"" .. saveFile .. "\");")
             end
         else
             if removeVehicle then
                 local vehId = career_modules_inventory.getVehicleIdFromInventoryId(inventoryId)
                 local object = be:getObjectByID(vehId)
-                object:delete()
+                if object then object:delete() end
             end
-            print("No damage state to save for vehicle " .. inventoryId)
             FS:removeFile(saveFile)
-            
-            -- Also clear the vehicle's internal damage tracking state since there's no damage to save
+
             local vehId = career_modules_inventory.getVehicleIdFromInventoryId(inventoryId)
             if vehId then
                 local object = be:getObjectByID(vehId)
@@ -86,11 +85,11 @@ function M.saveDamageState(inventoryId, saveFile, removeVehicle)
 end
 
 function M.loadDamageState(inventoryId)
-    print("Loading damage state for vehicle " .. inventoryId)
     local saveFile = GetVehicleSaveFile(inventoryId)
     local object = be:getObjectByID(career_modules_inventory.getVehicleIdFromInventoryId(inventoryId))
-    --object:queueLuaCommand("beamstate.load(\"" .. saveFile .. "\");")
-    object:queueLuaCommand("individualRepair.loadDamageData(\"" .. saveFile .. "\");")
+    if object and FS:fileExists(saveFile) then
+        object:queueLuaCommand("extensions.load('individualRepair'); individualRepair.loadDamageData(\"" .. saveFile .. "\");")
+    end
 end
 
 function M.clearDamageState(inventoryId)
@@ -143,6 +142,11 @@ function M.repairPartsAndReloadState(inventoryId, partsToRepair, partsToRemove)
         return
     end
 
+    if not FS:fileExists(saveFile) then
+        log('I', 'damageManager.repairParts', 'No damage save file found for vehicle ' .. inventoryId .. ' at ' .. saveFile .. '. Skipping reload.')
+        return
+    end
+
     log('I', 'damageManager.repairParts', 'Attempting to repair parts for vehicle ' .. inventoryId .. '. Using save file: ' .. saveFile)
     
     local command = string.format(
@@ -172,7 +176,6 @@ local function onSaveCurrentSaveSlot(currentSavePath)
         local oldDamageFiles = FS:findFiles(oldDamageDir, '*_damageState.json', 0, false, false)
         for _, oldFilePath in ipairs(oldDamageFiles) do
             local _, fileName, _ = path.split(oldFilePath)
-            print("oldFilePath: " .. oldFilePath)
             oldFiles[fileName] = oldFilePath
         end
     end
@@ -181,7 +184,6 @@ local function onSaveCurrentSaveSlot(currentSavePath)
         local newDamageFiles = FS:findFiles(newDamageDir, '*_damageState.json', 0, false, false)
         for _, newFilePath in ipairs(newDamageFiles) do
             local _, fileName, _ = path.split(newFilePath)
-            print("newFilePath: " .. newFilePath)
             newFiles[fileName] = newFilePath
         end
     end

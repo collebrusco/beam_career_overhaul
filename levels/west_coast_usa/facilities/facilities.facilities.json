@@ -20,10 +20,11 @@
         ]
       ],
       "functions":{
-        "insurancePolicies":true,
+        "insurances":true,
         "painting":true,
         "partInventory":true,
         "partShop":true,
+        "playerAbstract":true,
         "sleep":true,
         "tuning":true,
         "vehicleInventory":true,
@@ -35,7 +36,7 @@
       "iconOffsetHeight":0.15,
       "id":"servicestationGarageComputer",
       "name":"Garage Computer",
-      "preview":"servicestationgaragecomputer.jpg",
+      "preview":"belasco_city_garage.jpg",
       "screens":[
         "servicestationGarageComputer_screen_1"
       ]
@@ -85,10 +86,11 @@
         ]
       ],
       "functions":{
-        "insurancePolicies":true,
+        "insurances":true,
         "painting":true,
         "partInventory":true,
         "partShop":true,
+        "playerAbstract":true,
         "sleep":true,
         "tuning":true,
         "vehicleInventory":true,
@@ -100,7 +102,7 @@
       "iconOffsetHeight":0.24,
       "id":"commercialGarageComputer",
       "name":"Commercial Garage - Large Vehicles",
-      "preview":"commercialGarageComputer.jpg",
+      "preview":"commercial_garage.jpg",
       "screens":[
         "commercialGarageComputer_screen_1"
       ]
@@ -122,10 +124,12 @@
         ]
       ],
       "functions":{
-        "insurancePolicies":true,
+        "insurances":true,
         "painting":true,
         "partInventory":true,
         "partShop":true,
+        "playerAbstract":true,
+        "sleep":true,
         "tuning":true,
         "vehicleInventory":true,
         "vehicleShop":true
@@ -155,10 +159,15 @@
         ]
       ],
       "functions":{
+        "insurances":true,
+        "painting":true,
         "partInventory":true,
         "partShop":true,
+        "playerAbstract":true,
+        "sleep":true,
         "tuning":true,
-        "vehicleInventory":true
+        "vehicleInventory":true,
+        "vehicleShop":true
       },
       "garageId":"alderDragwayGarage",
       "icon":"poi_laptop_round",
@@ -166,7 +175,7 @@
       "iconOffsetHeight":0.15,
       "id":"alderDragwayGarageComputer",
       "name":"Alder Dragway Tuning",
-      "preview":"servicestationgaragecomputer.jpg",
+      "preview":"drag_paddock.jpg",
       "screens":[
         "alderDragwayGarageComputer_screen_1"
       ]
@@ -188,10 +197,11 @@
         ]
       ],
       "functions":{
-        "insurancePolicies":true,
+        "insurances":true,
         "painting":true,
         "partInventory":true,
         "partShop":true,
+        "playerAbstract":true,
         "sleep":true,
         "tuning":true,
         "vehicleInventory":true,
@@ -203,7 +213,7 @@
       "iconOffsetHeight":0.24,
       "id":"chinatownGarageComputer_area",
       "name":"Chinatown Garage",
-      "preview":"commercialGarageComputer2.jpg",
+      "preview":"chinatown_garage.jpg",
       "screens":[
         "commercialGarageComputer_screen_2"
       ]
@@ -225,8 +235,9 @@
         ]
       ],
       "functions":{
-        "insurancePolicies":true,
+        "insurances":true,
         "partInventory":true,
+        "playerAbstract":true,
         "vehicleInventory":true
       },
       "garageId":"chinatownGarageOverflow",
@@ -235,7 +246,7 @@
       "iconOffsetHeight":0.24,
       "id":"chinatownGarageOverflow_area",
       "name":"Chinatown Overflow",
-      "preview":"commercialGarageComputer2.jpg",
+      "preview":"chinatown_expansion.jpg",
       "screens":[
         "commercialGarageComputer_screen_2"
       ]
@@ -257,8 +268,9 @@
         ]
       ],
       "functions":{
-        "insurancePolicies":true,
+        "insurances":true,
         "partInventory":true,
+        "playerAbstract":true,
         "tuning":true,
         "vehicleInventory":true
       },
@@ -268,7 +280,7 @@
       "iconOffsetHeight":0.24,
       "id":"racePaddockGarage_area",
       "name":"Race Paddock",
-      "preview":"commercialGarageComputer2.jpg",
+      "preview":"race_garage.jpg",
       "screens":[
         "commercialGarageComputer_screen_2"
       ]
@@ -290,10 +302,11 @@
         ]
       ],
       "functions":{
-        "insurancePolicies":true,
+        "insurances":true,
         "painting":true,
         "partInventory":true,
         "partShop":true,
+        "playerAbstract":true,
         "sleep":true,
         "tuning":true,
         "vehicleInventory":true,
@@ -305,7 +318,7 @@
       "iconOffsetHeight":0.24,
       "id":"Sealbrick1058GarageComputer_area",
       "name":"1058 Sealbrick Street Garage",
-      "preview":"commercialGarageComputer2.jpg",
+      "preview":"1058_sealbrick.jpg",
       "screens":[
         "commercialGarageComputer_screen_2"
       ]
@@ -327,10 +340,11 @@
         ]
       ],
       "functions":{
-        "insurancePolicies":true,
+        "insurances":true,
         "painting":true,
         "partInventory":true,
         "partShop":true,
+        "playerAbstract":true,
         "sleep":true,
         "tuning":true,
         "vehicleInventory":true,
@@ -342,7 +356,7 @@
       "iconOffsetHeight":0.24,
       "id":"cul-de-sacGarageComputer_area",
       "name":"Cul-de-Sac Garage",
-      "preview":"commercialGarageComputer2.jpg",
+      "preview":"cul_de_sac.jpg",
       "screens":[
         "commercialGarageComputer_screen_2"
       ]
@@ -361,8 +375,14 @@
         ]
       ],
       "functions":{
+        "insurances":false,
+        "painting":false,
+        "partInventory":false,
+        "partShop":false,
+        "sleep":false,
         "tuning":true,
-        "vehicleInventory":false
+        "vehicleInventory":false,
+        "vehicleShop":false
       },
       "garageId":"dragTuningPits",
       "icon":"poi_laptop_round",
@@ -370,7 +390,7 @@
       "iconOffsetHeight":0.15,
       "id":"dragTuningPits",
       "name":"Drag Pit Lane",
-      "preview":"servicestationgaragecomputer.jpg",
+      "preview":"drag_tuning.jpg",
       "screens":{}
     },
     {
@@ -387,10 +407,11 @@
         ]
       ],
       "functions":{
-        "insurancePolicies":true,
+        "insurances":true,
         "painting":true,
         "partInventory":true,
         "partShop":true,
+        "playerAbstract":true,
         "sleep":true,
         "tuning":true,
         "vehicleInventory":true,
@@ -402,7 +423,7 @@
       "iconOffsetHeight":0.15,
       "id":"cabinGarage",
       "name":"Redwood Cabin",
-      "preview":"servicestationgaragecomputer.jpg",
+      "preview":"redwood_cabin.jpg",
       "screens":{}
     },
     {
@@ -419,10 +440,11 @@
         ]
       ],
       "functions":{
-        "insurancePolicies":true,
+        "insurances":true,
         "painting":true,
         "partInventory":true,
         "partShop":true,
+        "playerAbstract":true,
         "sleep":true,
         "tuning":true,
         "vehicleInventory":true,
@@ -434,7 +456,123 @@
       "iconOffsetHeight":0.15,
       "id":"horizonEstate",
       "name":"52 Horizon Estate Dr",
-      "preview":"servicestationgaragecomputer.jpg",
+      "preview":"horizon_estate.jpg",
+      "screens":{}
+    },
+    {
+      "activityAcceptProps":[
+        {
+          "keyLabel":"Vehicle & Parts Management"
+        }
+      ],
+      "description":"ui.career.computer.bigmapLabel.garage",
+      "doors":[
+        [
+          "hilltopGarage_area",
+          "hilltopGarage_icon"
+        ]
+      ],
+      "functions":{
+        "insurances":true,
+        "painting":true,
+        "partInventory":true,
+        "partShop":true,
+        "playerAbstract":true,
+        "sleep":true,
+        "tuning":true,
+        "vehicleInventory":true,
+        "vehicleShop":true
+      },
+      "garageId":"hill_top_villa",
+      "icon":"poi_laptop_round",
+      "iconLift":0.2,
+      "iconOffsetHeight":0.15,
+      "id":"hilltopGarage",
+      "name":"Hill Top Villa",
+      "preview":"hilltop_villa.jpg",
+      "screens":{}
+    },
+    {
+      "activityAcceptProps":[
+        {
+          "keyLabel":"Vehicle & Parts Management"
+        }
+      ],
+      "description":"ui.career.computer.bigmapLabel.garage",
+      "doors":[
+        [
+          "alderDragwayStorage_area",
+          "alderDragwayStorage_icon"
+        ]
+      ],
+      "functions":{
+        "insurances":true,
+        "partInventory":true,
+        "playerAbstract":true,
+        "sleep":true,
+        "tuning":true,
+        "vehicleInventory":true
+      },
+      "garageId":"alderDragwayStorage",
+      "icon":"poi_laptop_round",
+      "iconLift":0.2,
+      "iconOffsetHeight":0.15,
+      "id":"alderDragwayStorage",
+      "name":"Alder Dragway Storage",
+      "preview":"dragWayStorage.jpg",
+      "screens":{}
+    },
+    {
+      "activityAcceptProps":[
+        {
+          "keyLabel":"Vehicle & Parts Management"
+        }
+      ],
+      "description":"ui.career.computer.bigmapLabel.garage",
+      "doors":[
+        [
+          "mudDragTuningComputer_area",
+          "mudDragTuningComputer_icon"
+        ]
+      ],
+      "functions":{
+        "tuning":true,
+        "vehicleInventory":false
+      },
+      "garageId":"mudDragTuningTent",
+      "icon":"poi_laptop_round",
+      "iconLift":0.2,
+      "iconOffsetHeight":0.15,
+      "id":"mudDragTuningComputer",
+      "name":"Mud Drag Tuning Tent",
+      "preview":"mudDragTuningTent.jpg",
+      "screens":{}
+    },
+    {
+      "activityAcceptProps":[
+        {
+          "keyLabel":"Vehicle & Parts Management"
+        }
+      ],
+      "description":"ui.career.computer.bigmapLabel.garage",
+      "doors":[
+        [
+          "Drift Loop Tuning Tent_area",
+          "Drift Loop Tuning Tent_icon"
+        ]
+      ],
+      "functions":{
+        "sleep":true,
+        "tuning":true,
+        "vehicleInventory":false
+      },
+      "garageId":"driftLoopTuningTent",
+      "icon":"poi_laptop_round",
+      "iconLift":0.2,
+      "iconOffsetHeight":0.15,
+      "id":"driftLoopTuningTent",
+      "name":"Drift Loop Tuning Tent",
+      "preview":"driftLoopTuningTent.jpg",
       "screens":{}
     }
   ],
@@ -448,14 +586,15 @@
       "name":"Belasco City Garage",
       "parkingSpotNames":[
         "serviceStationParking1",
-        "serviceStationParking2",
         "serviceStationParking3",
         "serviceStationParking4",
         "serviceStationParking5",
         "serviceStationParking6",
-        "serviceStationParking7"
+        "serviceStationParking7",
+        "serviceStationParking8",
+        "serviceStationParking2"
       ],
-      "preview":"garage_servicestation.jpg",
+      "preview":"horizon_estate.jpg",
       "zoneNames":[
         "servicestationGarage1",
         "servicestationGarage2"
@@ -472,6 +611,18 @@
         "commercialGarageParking1",
         "commercialGarageParking2",
         "commercialGarageParking3",
+        "commercialGarageParking4",
+        "commercialGarageParking5",
+        "commercialGarageParking6",
+        "commercialGarageParking7",
+        "commercialGarageParking8",
+        "commercialGarageParking9",
+        "commercialGarageParking10",
+        "commercialGarageParking11",
+        "commercialGarageParking12",
+        "commercialGarageParking13",
+        "commercialGarageParking14",
+        "commercialGarageParking15",
         "commercialGarageParkingOutside1",
         "commercialGarageParkingOutside2",
         "commercialGarageParkingOutside3",
@@ -527,7 +678,7 @@
     },
     {
       "capacity":2,
-      "defaultPrice":75000,
+      "defaultPrice":50000,
       "description":"This is the starter garage, humble beginnings.",
       "icon":"poi_garage_2_round",
       "id":"chinatownGarageOverflow",
@@ -584,8 +735,8 @@
       ]
     },
     {
-      "capacity":5,
-      "defaultPrice":425000,
+      "capacity":8,
+      "defaultPrice":845000,
       "description":"A Large Mansion with a Huge Garage to store any vehicle.",
       "icon":"poi_garage_2_round",
       "id":"cul-de-sacGarage",
@@ -593,11 +744,15 @@
       "parkingSpotNames":[
         "cul-de-sacGarageParking1",
         "cul-de-sacGarageParking2",
-        "cul-de-sacGarageParking3",
-        "cul-de-sacGarageParking4",
-        "cul-de-sacGarageParking5"
+        "spot_cul-de-sacGarage_3",
+        "spot_cul-de-sacGarage_4",
+        "spot_cul-de-sacGarage_5",
+        "spot_cul-de-sacGarage_6",
+        "spot_cul-de-sacGarage_7",
+        "spot_cul-de-sacGarage_8",
+        "spot_cul-de-sacGarage_9"
       ],
-      "preview":"garage_servicestation.jpg",
+      "preview":"garage_servicestatiot.jpg",
       "tags":[
         "truck"
       ],
@@ -653,6 +808,80 @@
       "zoneNames":[
         "horizonEstate_1"
       ]
+    },
+    {
+      "capacity":6,
+      "defaultPrice":756000,
+      "description":"A new garage",
+      "icon":"poi_garage_2_round",
+      "id":"hill_top_villa",
+      "name":"Hill Top Villa",
+      "parkingSpotNames":[
+        "hill_top_parking",
+        "hill_top_parking01",
+        "hill_top_parking02",
+        "hill_top_parking03",
+        "spot_hill_top_villa_5",
+        "spot_hill_top_villa_6",
+        "spot_hill_top_villa_7",
+        "spot_hill_top_villa_8",
+        "spot_hill_top_villa_9"
+      ],
+      "preview":"hilltopvilla.png",
+      "tags":{},
+      "zoneNames":[
+        "hill_top_villa_1"
+      ]
+    },
+    {
+      "capacity":4,
+      "defaultPrice":150000,
+      "description":"A storage aread for all your drag needs\n",
+      "icon":"poi_garage_2_round",
+      "id":"alderDragwayStorage",
+      "name":"Alder Dragway Storage",
+      "parkingSpotNames":[
+        "spot_alderDragwayStorage_1",
+        "spot_alderDragwayStorage_2",
+        "spot_alderDragwayStorage_3",
+        "spot_alderDragwayStorage_4"
+      ],
+      "preview":"dragWayStorage.jpg",
+      "zoneNames":[
+        "alderDragwayStorage_1"
+      ]
+    },
+    {
+      "capacity":0,
+      "defaultPrice":0,
+      "description":"A place to tune your car before playing in the mud\n",
+      "icon":"poi_garage_2_round",
+      "id":"mudDragTuningTent",
+      "name":"Mud Drag Tuning Tent",
+      "parkingSpotNames":[
+        "spot_mudDragTuningTent_1"
+      ],
+      "preview":"mudDragTuningTent.jpg",
+      "tags":{},
+      "zoneNames":[
+        "mudDragTuningTent_1"
+      ]
+    },
+    {
+      "capacity":0,
+      "defaultPrice":0,
+      "description":"Out of tires? Let's swap them out!\n",
+      "icon":"poi_garage_2_round",
+      "id":"driftLoopTuningTent",
+      "name":"Drift Loop Tuning Tent",
+      "parkingSpotNames":[
+        "spot_driftLoopTuningTent_1",
+        "spot_driftLoopTuningTent_2"
+      ],
+      "preview":"driftLoopTuningTent.jpg",
+      "zoneNames":[
+        "driftLoopTuningTent_1"
+      ]
     }
   ],
   "gasStations":[
@@ -661,6 +890,7 @@
       "energyTypes":[
         "gasoline",
         "diesel",
+        "n2o",
         "unknown"
       ],
       "id":"trilobite_garage",
@@ -756,6 +986,18 @@
               "trilobite_garage_sign_B3_4"
             ]
           ]
+        },
+        "n2o":{
+          "priceBaseline":25,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
+        },
+        "unknown":{
+          "priceBaseline":15,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
         }
       },
       "pumps":[
@@ -788,7 +1030,8 @@
     {
       "description":"levels.west_coast_usa.gasStationPoints.trilobite_garage_KEVee.description",
       "energyTypes":[
-        "electricEnergy"
+        "electricEnergy",
+        "unknown"
       ],
       "id":"trilobite_garage_KEVee",
       "name":"levels.west_coast_usa.gasStationPoints.trilobite_garage_KEVee.title",
@@ -820,6 +1063,7 @@
       "energyTypes":[
         "gasoline",
         "diesel",
+        "n2o",
         "unknown"
       ],
       "id":"trilobite_city",
@@ -915,6 +1159,18 @@
               "trilobite_city_sign_B3_4"
             ]
           ]
+        },
+        "n2o":{
+          "priceBaseline":25,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
+        },
+        "unknown":{
+          "priceBaseline":15,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
         }
       },
       "pumps":[
@@ -975,6 +1231,7 @@
       "energyTypes":[
         "gasoline",
         "diesel",
+        "n2o",
         "unknown"
       ],
       "id":"apex",
@@ -1070,6 +1327,18 @@
               "apex_sign_B3_4"
             ]
           ]
+        },
+        "n2o":{
+          "priceBaseline":25,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
+        },
+        "unknown":{
+          "priceBaseline":15,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
         }
       },
       "pumps":[
@@ -1104,6 +1373,7 @@
       "energyTypes":[
         "gasoline",
         "diesel",
+        "n2o",
         "unknown"
       ],
       "id":"nodeoline",
@@ -1199,6 +1469,18 @@
               "nodeoline_sign_B3_4"
             ]
           ]
+        },
+        "n2o":{
+          "priceBaseline":25,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
+        },
+        "unknown":{
+          "priceBaseline":15,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
         }
       },
       "pumps":[
@@ -1233,6 +1515,7 @@
       "energyTypes":[
         "gasoline",
         "diesel",
+        "n2o",
         "unknown"
       ],
       "id":"tyranos_island",
@@ -1328,6 +1611,18 @@
               "tyranos_island_sign_B3_4"
             ]
           ]
+        },
+        "n2o":{
+          "priceBaseline":25,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
+        },
+        "unknown":{
+          "priceBaseline":15,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
         }
       },
       "pumps":[
@@ -1352,7 +1647,8 @@
     {
       "description":"levels.west_coast_usa.gasStationPoints.tyranos_island_KEVee.description",
       "energyTypes":[
-        "electricEnergy"
+        "electricEnergy",
+        "unknown"
       ],
       "id":"tyranos_island_KEVee",
       "name":"levels.west_coast_usa.gasStationPoints.tyranos_island_KEVee.title",
@@ -1384,6 +1680,7 @@
       "energyTypes":[
         "gasoline",
         "diesel",
+        "n2o",
         "unknown"
       ],
       "id":"apex_commercial",
@@ -1479,6 +1776,18 @@
               "apex_commercial_sign_B3_4"
             ]
           ]
+        },
+        "n2o":{
+          "priceBaseline":25,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
+        },
+        "unknown":{
+          "priceBaseline":15,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
         }
       },
       "pumps":[
@@ -1515,6 +1824,50 @@
         [
           "fuel_apex_commercial_KEVee_pump_area_3",
           "fuel_apex_commercial_KEVee_pump_icon_3"
+        ]
+      ]
+    },
+    {
+      "description":"Fuel at the Drag strip! This must be pricy...",
+      "energyTypes":[
+        "gasoline",
+        "diesel",
+        "n2o",
+        "unknown"
+      ],
+      "id":"trilobite_drag",
+      "name":"Alder Dragway Fuel",
+      "preview":"drag_fuel.jpg",
+      "prices":{
+        "diesel":{
+          "priceBaseline":50.53,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
+        },
+        "gasoline":{
+          "priceBaseline":50.37,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
+        },
+        "n2o":{
+          "priceBaseline":75,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
+        },
+        "unknown":{
+          "priceBaseline":65,
+          "priceRandomnessBias":0.2,
+          "priceRandomnessGain":0.1,
+          "us_9_10_tax":true
+        }
+      },
+      "pumps":[
+        [
+          "fuel_trilobite_drag_pump_area_1",
+          "fuel_trilobite_drag_pump_icon_1"
         ]
       ]
     }

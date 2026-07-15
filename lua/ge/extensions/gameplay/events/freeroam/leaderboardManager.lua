@@ -48,6 +48,59 @@ local function isBestTime(entry)
         return entry.driftScore > leaderboardEntry.driftScore
     end
 
+    -- Handle top speed races
+    if entry.topSpeed and entry.topSpeed > 0 then
+        local utils = require('gameplay/events/freeroam/utils')
+        local races = utils.loadRaceData()
+        local race = races[entry.raceName]
+        
+        if race and race.topSpeed then
+            if not leaderboardEntry.topSpeed then
+                return true
+            end
+            return entry.topSpeed > leaderboardEntry.topSpeed
+        end
+    end
+
+    -- Handle damage-based races
+    if entry.damageFactor and entry.damageFactor > 0 then
+        -- If this is a damage-based race, compare based on the hybrid system
+        local utils = require('gameplay/events/freeroam/utils')
+        
+        -- Get the race data to know the goal time and reward
+        local races = utils.loadRaceData()
+        local race = races[entry.raceName]
+        if not race then
+            return true
+        end
+        
+        local goalTime = race.bestTime
+        local baseReward = race.reward
+        
+        -- Handle alt route and hotlap variations
+        if entry.isAltRoute and race.altRoute then
+            goalTime = race.altRoute.bestTime
+            baseReward = race.altRoute.reward
+        end
+        if entry.isHotlap and race.hotlap then
+            goalTime = race.hotlap
+        end
+        
+        -- Calculate current entry's hybrid score
+        local currentScore = utils.hybridRaceReward(goalTime, baseReward, entry.time, entry.damageFactor, entry.damagePercentage)
+        
+        -- Calculate existing leaderboard entry's hybrid score if it exists
+        if not leaderboardEntry.time then
+            return true
+        end
+        
+        local existingDamagePercentage = leaderboardEntry.damagePercentage or 0
+        local existingScore = utils.hybridRaceReward(goalTime, baseReward, leaderboardEntry.time, entry.damageFactor, existingDamagePercentage)
+        
+        return currentScore > existingScore
+    end
+
+    -- Default time-based comparison
     if not leaderboardEntry.time then
         return true
     end
@@ -61,6 +114,12 @@ local function addLeaderboardEntry(entry)
     if career_career and career_career.isActive() then
         career_modules_inventory.saveFRETimeToVehicle(entry.raceLabel, entry.inventoryId, entry.time, entry.driftScore)
     end
+    
+    if not gameplay_events_freeroam_dataCollection then
+        extensions.load('gameplay_events_freeroam_dataCollection')
+    end
+    gameplay_events_freeroam_dataCollection.collectDataFromEntry(entry)
+    
     if not leaderboard then
         leaderboard = {}
     end
@@ -71,12 +130,19 @@ local function addLeaderboardEntry(entry)
         leaderboard[level][tostring(entry.inventoryId)] = {}
     end
     local leaderboardEntry = leaderboard[level][tostring(entry.inventoryId)]
-    if isBestTime(entry) then
+    
+    local isBest = isBestTime(entry)
+    
+    if isBest then
         local raceLabel = entry.raceLabel
         leaderboardEntry[raceLabel] = leaderboardEntry[raceLabel] or {}
         leaderboardEntry[raceLabel].time = entry.time
         leaderboardEntry[raceLabel].splitTimes = entry.splitTimes
         leaderboardEntry[raceLabel].driftScore = entry.driftScore
+        leaderboardEntry[raceLabel].damagePercentage = entry.damagePercentage
+        leaderboardEntry[raceLabel].damageFactor = entry.damageFactor
+        leaderboardEntry[raceLabel].topSpeed = entry.topSpeed
+        leaderboardEntry[raceLabel].reward = entry.reward
         return true
     end
     return false
@@ -94,7 +160,6 @@ local function clearLeaderboardForVehicle(inventoryId)
 end
 
 local function onExtensionLoaded()
-    print("Initializing Leaderboard Manager")
     level = getCurrentLevelIdentifier()
     if level then
         loadLeaderboard()
@@ -120,7 +185,29 @@ local function getLeaderboardEntry(inventoryId, raceLabel)
     if not leaderboard[level] or not leaderboard[level][tostring(inventoryId)] then
         return {}
     end
-    return leaderboard[level][tostring(inventoryId)][raceLabel]
+    return leaderboard[level][tostring(inventoryId)][raceLabel] or {}
+end
+
+local function getLeaderboardEntriesForVehicle(inventoryId)
+    level = getCurrentLevelIdentifier()
+    if not leaderboard or not level or not leaderboard[level] or not leaderboard[level][tostring(inventoryId)] then
+        return {}
+    end
+    local vehicleEntries = leaderboard[level][tostring(inventoryId)]
+    local list = {}
+    for raceLabel, entry in pairs(vehicleEntries) do
+        if type(entry) == "table" and (entry.time or entry.driftScore or entry.topSpeed) then
+            list[#list + 1] = {
+                raceLabel = raceLabel,
+                time = entry.time,
+                driftScore = entry.driftScore,
+                damagePercentage = entry.damagePercentage,
+                topSpeed = entry.topSpeed,
+                reward = entry.reward
+            }
+        end
+    end
+    return list
 end
 
 local function onCareerActive(active)
@@ -132,6 +219,7 @@ local function onCareerActive(active)
 end
 
 M.onVehicleRemoved = clearLeaderboardForVehicle
+M.clearLeaderboardForVehicle = clearLeaderboardForVehicle
 M.onCareerActive = onCareerActive
 
 M.onExtensionLoaded = onExtensionLoaded
@@ -142,5 +230,6 @@ M.addLeaderboardEntry = addLeaderboardEntry
 
 M.isBestTime = isBestTime
 M.getLeaderboardEntry = getLeaderboardEntry
+M.getLeaderboardEntriesForVehicle = getLeaderboardEntriesForVehicle
 
 return M

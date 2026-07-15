@@ -6,6 +6,7 @@ M.dependencies = {'career_career'}
 local function switchMap(levelName)
     local currentLevel = getCurrentLevelIdentifier()
     if currentLevel == levelName then return end
+    core_gamestate.requestEnterLoadingScreen("careerLoading")
     gameplay_parking.resetAll()
     career_career.switchCareerLevel(levelName)
 end
@@ -14,8 +15,6 @@ local function isOverhaulAddonActive(levelName)
     local mods = core_modmanager.getMods()
     for modName, modData in pairs(mods) do
         local OverhaulAddon = "rls_career_overhaul_" .. levelName
-        print(OverhaulAddon)
-        print(modName:lower():find(OverhaulAddon))
         if modName:lower():find(OverhaulAddon) and modData.active then
             return true
         end
@@ -41,10 +40,6 @@ local function onBeamNGTrigger(data)
     end
 end
 
-local function onExtensionLoaded()
-    print("Switch Map Extension Loaded")
-end
-
 function M.onGetRawPoiListForLevel(levelIdentifier, elements)
     -- Find any object with switchTo_ prefix by checking available maps
     local switchToObj = nil
@@ -52,7 +47,7 @@ function M.onGetRawPoiListForLevel(levelIdentifier, elements)
     -- Look for any switchTo_ object from the available maps
     switchToObj = scenetree.findObject("switchMaps")
     if not switchToObj then
-        for level, levelName in pairs(careerMaps.getOtherAvailableMaps()) do
+        for level, levelName in pairs(overhaul_maps.getOtherAvailableMaps()) do
             local obj = scenetree.findObject("switchTo_" .. level)
             if obj then
                 switchToObj = obj
@@ -66,12 +61,15 @@ function M.onGetRawPoiListForLevel(levelIdentifier, elements)
     local pos = switchToObj:getPosition()
     if not pos then return end
     
-    -- Create description listing all available maps
     local description = "Available maps to switch to:\n"
-    local mapCount = 0
-    for level, levelName in pairs(careerMaps.getOtherAvailableMaps(levelIdentifier)) do
+    local mapRows = {}
+    for level, levelName in pairs(overhaul_maps.getOtherAvailableMaps(levelIdentifier)) do
+        mapRows[#mapRows + 1] = levelName
+    end
+    table.sort(mapRows, function(a, b) return string.lower(a) < string.lower(b) end)
+    local mapCount = #mapRows
+    for _, levelName in ipairs(mapRows) do
         description = description .. "• " .. levelName .. "\n"
-        mapCount = mapCount + 1
     end
     
     if mapCount > 0 then
@@ -94,8 +92,6 @@ function M.onGetRawPoiListForLevel(levelIdentifier, elements)
                 }
             }
         }
-
-        dump(poi)
         
         table.insert(elements, poi)
     end
@@ -103,7 +99,5 @@ end
 
 M.switchMap = switchMap
 M.onBeamNGTrigger = onBeamNGTrigger
-M.onWorldReadyState = onWorldReadyState
-M.onExtensionLoaded = onExtensionLoaded
 
 return M
